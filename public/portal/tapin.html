@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tap In by SiteStyles</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d1030"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600&family=VT323&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal/tapin.css?v=4">
+</head>
+<body>
+<div class="ti" id="app">
+  <nav class="rail" aria-label="Tap In">
+    <span class="logo"><img src="/assets/logos/tapin-mark.svg" alt="" width="40" height="40"><span><b>Tap In</b><small>by SiteStyles</small></span></span>
+    <button type="button" data-tab="chats" class="on"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg><b>Chats</b><i class="dot" id="dot-chats" hidden></i></button>
+    <button type="button" data-tab="calls"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Calls</b><i class="dot" id="dot-calls" hidden></i></button>
+    <button type="button" data-tab="book"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><b>Contacts</b></button>
+    <button type="button" data-tab="stickies"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg><b>Missy Stickies</b></button>
+    <span class="rail-sep" aria-hidden="true"></span>
+    <button type="button" data-tab="settings"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><b>Settings</b></button>
+    <a class="backhq" href="/admin" data-home><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg><b>Back to HQ</b></a>
+  </nav>
+  <aside class="pane glass" id="pane" aria-label="List"></aside>
+  <main class="convo glass" id="convo" aria-label="Conversation">
+    <div class="hello" id="hello"><div class="hello-brand"><img src="/assets/logos/tapin-mark.svg" alt="" width="84" height="84"><span><b>Tap In</b><small>by SiteStyles</small></span></div><h1 class="hello-h">Talk business, in one place.</h1><div class="hello-btns"><button type="button" class="btn coral" data-act="start-chat"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg>Start a chat</button><button type="button" class="btn outline" data-act="invite"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.6 0 3 .5 4.2 1.4M19 14v6M16 17h6"/></svg>Invite a contact</button></div><p class="hello-note">Chats &amp; groups · voice &amp; video calls · Conference Room · voicemail · Confidential Lock · Missy Stickies</p></div>
+  </main>
+  <aside class="notes glass" id="notes" hidden aria-label="Missy Stickies"></aside>
+</div>
+<input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,application/zip,text/plain,video/mp4,video/quicktime,video/webm,audio/*">
+<script src="/portal/tapin.js?v=4" type="module"></script>
+</body></html>
