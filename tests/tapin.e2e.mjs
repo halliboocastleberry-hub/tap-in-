@@ -51,7 +51,7 @@ const raw = (c, path, body, headers) => fetch(BASE + path, { method: "POST", hea
 test("Tap In: requests, chats, groups, files, confidential lock, calls & Conference Room, voicemail, stickies, privacy", async () => {
   const a = await signIn(OWNER), b = await signIn("tap.b@example.com"), c = await signIn("tap.c@example.com"), x = await signIn("tap.x@example.com");
   assert.equal((await new Client().json("/api/tapin")).status, 401);
-  assert.equal((await c.json("/api/tapin/requests", { method: "POST", body: { email: "x@example.com" } })).status, 403, "non-testers can't start");
+  assert.equal((await c.json("/api/tapin")).data.canStart, true, "every signed-in HQ can start Tap In");
   const r = await a.json("/api/tapin/requests", { method: "POST", body: { email: "Tap.B@example.com" } }); assert.equal(r.status, 200);
   assert.equal((await a.json("/api/tapin/requests", { method: "POST", body: { email: "tap.b@example.com" } })).data.already, true);
   const ab = r.data.id;
@@ -125,4 +125,12 @@ test("Tap In: requests, chats, groups, files, confidential lock, calls & Confere
   const na = (await a.json("/api/tapin/notes")).data.notes; assert.equal(na[0].text, "Price: $500");
   assert.equal((await b.json("/api/tapin/notes")).data.notes.length, 0);
   assert.equal((await b.json("/api/tapin/notes/" + na[0].id, { method: "DELETE" })).status, 404);
+});
+
+
+test("Tap In is a basic: any signed-in customer can start it; Workflow stays testers-only", async () => {
+  const owner = await signIn(OWNER), dre = await signIn("tap.dre@example.com");
+  assert.equal((await dre.json("/api/tapin")).data.canStart, true);
+  assert.equal((await dre.json("/api/tapin/requests", { method: "POST", body: { email: owner.email } })).status, 200);
+  assert.equal((await dre.json("/api/workflow", { method: "POST", body: { title: "Mine" } })).status, 403);
 });

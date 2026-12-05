@@ -497,8 +497,8 @@ function confirmLeave(s, isG) { const b = s.querySelector('[data-leave]'); if (b
     const d = await loadAll();
     { const home = (await api('/api/me').catch(() => ({}))).user?.role === 'owner' ? '/admin' : '/dashboard'; document.querySelectorAll('[data-home]').forEach(a => a.href = home); }
     const qs = new URLSearchParams(location.search);
-    const join = qs.get('join'), callConv = qs.get('call');
-    if (join || callConv) history.replaceState(null, '', location.pathname);
+    const join = qs.get('join'), callConv = qs.get('call'), withEmail = (qs.get('with') || '').trim().toLowerCase();
+    if (join || callConv || withEmail) history.replaceState(null, '', location.pathname);
     renderPane();
     ensureKeys(d.hasKey);
     loadCalls().catch(() => {});
@@ -507,6 +507,13 @@ function confirmLeave(s, isG) { const b = s.querySelector('[data-leave]'); if (b
       catch (err) { toast(err.message); }
     }
     if (callConv && chats.some(c => c.id === callConv)) startCall(callConv, qs.get('video') === '1');
+    // ?with=email (Owner HQ "Tap in" beside a customer): open your chat with them, or send them a Tap In request
+    if (withEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(withEmail)) {
+      const c = chats.find(x => x.kind === 'direct' && String(x.email || '').toLowerCase() === withEmail);
+      if (c) openConvo(c.id);
+      else if (requests.some(x => String(x.email || '').toLowerCase() === withEmail)) { tab = 'chats'; renderPane(); toast('Your Tap In request to ' + withEmail + ' is waiting for them to accept.'); }
+      else { try { await api('/api/tapin/requests', { method: 'POST', body: { email: withEmail, note: 'SiteStyles wants to Tap In with you' } }); await loadAll(); renderPane(); toast('Tap In request sent to ' + withEmail + '. Once they accept, your chat opens here.'); } catch (err) { toast(err.message); } }
+    }
     setInterval(() => { if (cur && !document.hidden) pollMsgs(); }, 2500);
     setInterval(async () => { if (document.hidden) return; await loadAll().catch(() => {}); if (tab === 'chats' || tab === 'book') { const s = document.activeElement?.matches?.('[data-search]'); if (!s) renderPane(); } }, 12000);
     setInterval(checkRing, 3500); checkRing();
